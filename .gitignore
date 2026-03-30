@@ -1,0 +1,17 @@
+# Windows artifacts
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS artifacts
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor directories
+.vscode/
+.idea/
+
+# Local-only Claude settings (permissions are machine-specific)
+.claude/settings.local.json
