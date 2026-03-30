@@ -87,21 +87,20 @@ what constrains it versus what it should act on.
 
 ```
 workspace/
-  CLAUDE.md              ← Layer 0: identity
-  CONTEXT.md             ← Layer 1: task routing
-  stages/
-    01_<name>/
-      CONTEXT.md         ← Layer 2: stage contract
-      references/        ← Layer 3: stage-specific reference (stable)
-      output/            ← Layer 4: working artifacts from this stage
-    02_<name>/
-      CONTEXT.md
-      references/
-      output/
-    ...
-  _config/               ← Layer 3: workspace-wide stable reference
-  shared/                ← Layer 3: reference shared across stages
-  archive/               ← completed runs
+├── CLAUDE.md              ← Layer 0: identity
+├── CONTEXT.md             ← Layer 1: task routing
+├── _config/               ← Layer 3: workspace-wide stable reference
+├── shared/                ← Layer 3: reference shared across stages
+├── archive/               ← completed runs
+└── stages/
+    ├── 01_name/
+    │   ├── CONTEXT.md     ← Layer 2: stage contract
+    │   ├── references/    ← Layer 3: stage-specific reference (stable)
+    │   └── output/        ← Layer 4: working artifacts from this stage
+    └── 02_name/
+        ├── CONTEXT.md
+        ├── references/
+        └── output/
 ```
 
 Folder **numbering encodes execution order**. To reorder stages, rename folders.
@@ -154,7 +153,8 @@ ICM's architecture avoids the problem by construction. Each stage receives only 
 ## Stage Handoffs and Human Review Gates
 
 ```
-Stage 1 output/ → [human reviews/edits] → Stage 2 reads output/ → [human reviews/edits] → ...
+Stage 1       Review        Stage 2       Review        Stage N
+output/  ──► [human edit] ──► output/  ──► [human edit] ──► output/
 ```
 
 - Each stage writes to its own `output/` folder

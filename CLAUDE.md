@@ -63,22 +63,21 @@ Every workflow under this master workspace uses this folder shape. Adapt stage n
 count to the workflow — do not add folders speculatively.
 
 ```
-<workflow>/
-  CLAUDE.md              ← Layer 0: workflow identity ("Where am I?")
-  CONTEXT.md             ← Layer 1: task routing ("Where do I go?")
-  stages/
-    01_<stage-name>/
-      CONTEXT.md         ← Layer 2: stage contract ("What do I do?")
-      references/        ← Layer 3: stage-specific reference material (stable)
-      output/            ← Layer 4: working artifacts produced by this stage
-    02_<stage-name>/
-      CONTEXT.md
-      references/
-      output/
-    ...
-  _config/               ← Layer 3: workflow-wide stable reference (voice, conventions)
-  shared/                ← Layer 3: reference shared across multiple stages
-  archive/               ← completed runs (do not read unless asked)
+workflow/
+├── CLAUDE.md              ← Layer 0: workflow identity ("Where am I?")
+├── CONTEXT.md             ← Layer 1: task routing ("Where do I go?")
+├── _config/               ← Layer 3: workflow-wide stable reference
+├── shared/                ← Layer 3: reference shared across stages
+├── archive/               ← completed runs (do not read unless asked)
+└── stages/
+    ├── 01_stage-name/
+    │   ├── CONTEXT.md     ← Layer 2: stage contract ("What do I do?")
+    │   ├── references/    ← Layer 3: stage-specific reference (stable)
+    │   └── output/        ← Layer 4: working artifacts from this stage
+    └── 02_stage-name/
+        ├── CONTEXT.md
+        ├── references/
+        └── output/
 ```
 
 **Folder numbering encodes execution order.** The number is the sequence, not a priority.
